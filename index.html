@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>다올홈 여행노트 | 겨울 온천·숙소·티켓 특가</title>
+  <meta name="description" content="겨울방학·설 연휴 국내/해외 숙소·온천·티켓 특가를 한 페이지에 정리한 다올홈 여행노트입니다.">
+  <meta name="theme-color" content="#f6f2ea">
+  <meta property="og:title" content="다올홈 여행노트 | 겨울 온천·숙소·티켓 특가">
+  <meta property="og:description" content="겨울방학·설 연휴 국내/해외 숙소·온천·티켓 정리">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daolsaju.github.io/daoltrip/">
+  <meta property="og:image" content="https://daolsaju.github.io/daoltrip/hero-hotspring.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --bg-2: #ece5d8;
+      --card: #fffdf9;
+      --ink: #1f2b27;
+      --muted: #6c7872;
+      --line: #e9e2d5;
+      --pine: #14584b;
+      --pine-2: #1f7a67;
+      --pine-soft: #e7f1ee;
+      --warm: #b5732d;
+      --warm-soft: #f6ecdd;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(31, 43, 39, .07), 0 2px 6px rgba(31, 43, 39, .04);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .page {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 0 16px 132px;
+      background:
+        radial-gradient(120% 42% at 50% 0%, #fbf7ef 0%, rgba(251, 247, 239, 0) 62%),
+        var(--bg);
+      position: relative;
+    }
+    @media (min-width: 520px) {
+      body { background: var(--bg-2); }
+      .page { box-shadow: 0 0 0 1px rgba(31,43,39,.05), 0 24px 60px rgba(31,43,39,.08); }
+    }
+
+    /* 프로필 영역 */
+    .profile {
+      padding: 34px 4px 20px;
+      text-align: center;
+    }
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .profile-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--pine-2);
+    }
+    .profile h1 {
+      margin: 13px 0 6px;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .profile .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* 카드 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .card-body { padding: 20px 18px 22px; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    /* 1번 카드: 대표 사진 + 온천 */
+    .cover {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #d9dfd8;
+    }
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 34%;
+      background: linear-gradient(to top, rgba(20, 32, 28, .38), rgba(20, 32, 28, 0));
+      pointer-events: none;
+    }
+    .chip {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, .93);
+      color: var(--pine);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      backdrop-filter: blur(4px);
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 15px 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--pine) 0%, var(--pine-2) 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.4;
+      box-shadow: 0 8px 18px rgba(20, 88, 75, .24);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(20, 88, 75, .22); }
+    .btn.is-soft {
+      background: var(--pine-soft);
+      color: var(--pine);
+      box-shadow: none;
+      border: 1px dashed rgba(20, 88, 75, .35);
+    }
+    .hint {
+      margin: 10px 2px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    /* 2번 카드: 예정 리스트 */
+    .upcoming .card-body { padding-top: 22px; }
+    .list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #faf7f0;
+      border: 1px solid #f0eadd;
+    }
+    .list .ico {
+      flex: none;
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: var(--pine-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .list .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .list .txt strong {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .list .txt small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .pill {
+      flex: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .list li.has-link {
+      cursor: pointer;
+      border-color: rgba(20, 88, 75, .25);
+    }
+    .list li.has-link .pill {
+      background: var(--pine);
+      color: #fff;
+    }
+
+    /* 하단 고정 안내 */
+    .notice {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 253, 249, .92);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+      z-index: 10;
+    }
+    .notice p {
+      margin: 0;
+      color: #5f6a65;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .notice .ai {
+      margin-top: 2px;
+      color: #8b948f;
+      font-size: 10.5px;
+    }
+
+    footer.credit {
+      text-align: center;
+      color: #9aa39e;
+      font-size: 11px;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="profile">
+      <span class="profile-badge"><span class="dot"></span>다올홈 · TRAVEL NOTE</span>
+      <h1>다올홈 여행노트</h1>
+      <p class="tagline">겨울방학·설 연휴 국내/해외 숙소·온천·티켓 정리</p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="hotspring-title">
+        <div class="cover">
+          <img src="hero-hotspring.jpg" alt="눈 내린 숲속 노천온천" width="900" height="675" fetchpriority="high">
+          <span class="chip">1월 한정 · 겨울 온천</span>
+        </div>
+        <div class="card-body">
+          <h2 id="hotspring-title">♨️ 1월 국내 겨울 온천 BEST 6</h2>
+          <p class="desc">눈 내린 산속 노천온천부터 가족 온천 리조트까지, 1월에 가기 좋은 국내 온천 6곳을 골라 정리했어요.</p>
+          <a id="hotspring-link" class="btn is-soft" href="https://daol-note.tistory.com" target="_blank" rel="noopener">🔗 특가 링크 곧 업데이트 (티스토리 글 먼저 보기)</a>
+          <p class="hint" id="hotspring-hint">지금은 티스토리에서 자세한 정리를 먼저 볼 수 있어요.<br>특가 링크가 열리면 이 버튼이 바로 바뀝니다.</p>
+        </div>
+      </section>
+
+      <section class="card upcoming" aria-labelledby="upcoming-title">
+        <div class="card-body">
+          <h2 id="upcoming-title">⛷️ 곧 올라오는 겨울방학 여행 정리</h2>
+          <p class="desc">겨울방학·설 연휴 시즌에 맞춰 하나씩 올라와요.</p>
+          <ul class="list">
+            <li data-key="osaka">
+              <span class="ico">✈️</span>
+              <span class="txt"><strong>오사카 · 도쿄</strong><small>겨울방학 가족 자유여행 항공·호텔 정리</small></span>
+              <span class="pill" data-role="pill">예정</span>
+            </li>
+            <li data-key="danang">
+              <span class="ico">🌴</span>
+              <span class="txt"><strong>다낭</strong><small>겨울 따뜻한 휴양지 리조트·액티비티 정리</small></span>
+              <span class="pill" data-role="pill">예정</span>
+            </li>
+            <li data-key="ski">
+              <span class="ico">🎿</span>
+              <span class="txt"><strong>강원도 스키장</strong><small>리프트권·렌탈·스키장 근처 숙소 정리</small></span>
+              <span class="pill" data-role="pill">예정</span>
+            </li>
+            <li data-key="gangneung">
+              <span class="ico">🌊</span>
+              <span class="txt"><strong>강릉 · 속초</strong><small>겨울 바다 드라이브와 바다 전망 숙소 정리</small></span>
+              <span class="pill" data-role="pill">예정</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="credit">© 다올홈 여행노트</footer>
+    </main>
+  </div>
+
+  <footer class="notice" aria-label="안내">
+    <p>이 페이지는 제휴 링크가 포함될 수 있으며, 구매·예약 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <p class="ai">일부 이미지는 AI로 생성된 참고용 이미지입니다.</p>
+  </footer>
+
+  <script>
+    (function () {
+      // 기본값: links.json을 못 불러와도 페이지는 그대로 동작합니다.
+      var DEFAULTS = {
+        hotspring: {
+          url: "https://daol-note.tistory.com",
+          label: "🔗 특가 링크 곧 업데이트 (티스토리 글 먼저 보기)",
+          hint: "지금은 티스토리에서 자세한 정리를 먼저 볼 수 있어요.\n특가 링크가 열리면 이 버튼이 바로 바뀝니다.",
+          status: "soon"
+        },
+        upcoming: {}
+      };
+
+      function applyHotspring(h) {
+        var a = document.getElementById("hotspring-link");
+        var hint = document.getElementById("hotspring-hint");
+        if (!a || !h) return;
+        if (h.url) a.setAttribute("href", h.url);
+        if (h.label) a.textContent = h.label;
+        if (hint && h.hint) hint.innerHTML = String(h.hint).split("\n").join("<br>");
+        var live = h.status === "live";
+        a.classList.toggle("is-soft", !live);
+        a.setAttribute("rel", live ? "nofollow sponsored noopener" : "noopener");
+      }
+
+      function applyUpcoming(map) {
+        if (!map) return;
+        Object.keys(map).forEach(function (key) {
+          var item = map[key];
+          var li = document.querySelector('.list li[data-key="' + key + '"]');
+          if (!li || !item || !item.url) return;
+          li.classList.add("has-link");
+          li.setAttribute("role", "link");
+          li.setAttribute("tabindex", "0");
+          var pill = li.querySelector('[data-role="pill"]');
+          if (pill) pill.textContent = item.label || "보기 →";
+          function go() { window.open(item.url, "_blank", "noopener"); }
+          li.addEventListener("click", go);
+          li.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+          });
+        });
+      }
+
+      fetch("links.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("no links.json"); return r.json(); })
+        .then(function (cfg) {
+          applyHotspring(cfg.hotspring || DEFAULTS.hotspring);
+          applyUpcoming(cfg.upcoming || {});
+        })
+        .catch(function () {
+          applyHotspring(DEFAULTS.hotspring);
+        });
+    })();
+  </script>
+</body>
+</html>

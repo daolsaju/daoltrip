@@ -1,0 +1,14 @@
+{
+  "hotspring": {
+    "url": "https://daol-note.tistory.com",
+    "label": "🔗 특가 링크 곧 업데이트 (티스토리 글 먼저 보기)",
+    "hint": "지금은 티스토리에서 자세한 정리를 먼저 볼 수 있어요.\n특가 링크가 열리면 이 버튼이 바로 바뀝니다.",
+    "status": "soon"
+  },
+  "upcoming": {
+    "osaka": { "url": null, "label": "예정" },
+    "danang": { "url": null, "label": "예정" },
+    "ski": { "url": null, "label": "예정" },
+    "gangneung": { "url": null, "label": "예정" }
+  }
+}
