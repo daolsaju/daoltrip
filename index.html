@@ -149,7 +149,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,.12);
       backdrop-filter: blur(4px);
     }
-    /* 온천 4곳 예약 버튼 */
+    /* 온천 6곳 예약 버튼 */
     .spots {
       display: grid;
       gap: 10px;
@@ -351,13 +351,23 @@
               <span class="txt"><strong>울진 덕구온천</strong><small>42.4℃ 자연 용출수</small></span>
               <span class="go">특가 →</span>
             </a>
-            <a class="spot" href="https://link.coupang.com/a/jTDQC7WrmK" target="_blank" rel="noopener noreferrer sponsored">
+            <a class="spot" href="https://link.coupang.com/a/jTEGKfFaYm" target="_blank" rel="noopener noreferrer sponsored">
               <span class="num">4</span>
+              <span class="txt"><strong>충주 수안보파크호텔</strong><small>53℃ 약알칼리성 온천·숙소</small></span>
+              <span class="go">숙소 →</span>
+            </a>
+            <a class="spot" href="https://link.coupang.com/a/jTDQC7WrmK" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">5</span>
               <span class="txt"><strong>아산 온양·도고</strong><small>전철 당일치기 전통 온천</small></span>
               <span class="go">특가 →</span>
             </a>
+            <a class="spot" href="https://link.coupang.com/a/jTEICFWEq4" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">6</span>
+              <span class="txt"><strong>부산 동래 농심호텔(허심청)</strong><small>허심청 온천·1박 숙소</small></span>
+              <span class="go">숙소 →</span>
+            </a>
           </div>
-          <p class="hint">쿠팡 트래블에서 4곳 모두 특가·예약 가능 여부를 확인해 보세요.</p>
+          <p class="hint">쿠팡 트래블에서 6곳 모두 이용권·숙소 특가를 확인해 보세요.</p>
         </div>
       </section>
 
@@ -401,7 +411,7 @@
 
   <script>
     (function () {
-      // 온천 4곳 버튼은 index.html에 직접 넣어 두었고, links.json에서는 '예정 리스트'만 불러옵니다.
+      // 온천 6곳 버튼은 index.html에 직접 넣어 두었고, links.json에서는 '예정 리스트'만 불러옵니다.
       function applyUpcoming(map) {
         if (!map) return;
         Object.keys(map).forEach(function (key) {
