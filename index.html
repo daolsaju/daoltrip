@@ -149,30 +149,71 @@
       box-shadow: 0 2px 8px rgba(0,0,0,.12);
       backdrop-filter: blur(4px);
     }
-    .btn {
+    /* 온천 4곳 예약 버튼 */
+    .spots {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .spot {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 16px;
-      padding: 15px 14px;
-      border-radius: 15px;
+      gap: 11px;
+      padding: 12px 12px 12px 13px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbf9f3 100%);
+      border: 1px solid rgba(20, 88, 75, .22);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(20, 88, 75, .07);
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .spot:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(20, 88, 75, .08);
+      border-color: rgba(20, 88, 75, .4);
+    }
+    .spot .num {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--pine) 0%, var(--pine-2) 100%);
       color: #fff;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      line-height: 1.4;
-      box-shadow: 0 8px 18px rgba(20, 88, 75, .24);
-      transition: transform .12s ease, box-shadow .12s ease;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(20, 88, 75, .22);
     }
-    .btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(20, 88, 75, .22); }
-    .btn.is-soft {
-      background: var(--pine-soft);
-      color: var(--pine);
-      box-shadow: none;
-      border: 1px dashed rgba(20, 88, 75, .35);
+    .spot .txt {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .spot .txt strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .spot .txt small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+    .spot .go {
+      flex: none;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--pine);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
     .hint {
       margin: 10px 2px 0;
@@ -294,8 +335,29 @@
         <div class="card-body">
           <h2 id="hotspring-title">♨️ 1월 국내 겨울 온천 BEST 6</h2>
           <p class="desc">눈 내린 산속 노천온천부터 가족 온천 리조트까지, 1월에 가기 좋은 국내 온천 6곳을 골라 정리했어요.</p>
-          <a id="hotspring-link" class="btn" href="https://link.coupang.com/a/jR9Vutf9bg" target="_blank" rel="noopener noreferrer sponsored">♨️ 이천 테르메덴 특가·예약 확인하기</a>
-          <p class="hint" id="hotspring-hint">쿠팡 트래블에서 이천 테르메덴 특가·예약 가능 여부를 확인해 보세요.</p>
+          <div class="spots">
+            <a class="spot" href="https://link.coupang.com/a/jR9Vutf9bg" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">1</span>
+              <span class="txt"><strong>이천 테르메덴</strong><small>천연 온천수·야외 노천탕</small></span>
+              <span class="go">특가 →</span>
+            </a>
+            <a class="spot" href="https://link.coupang.com/a/jTDx2oFRO8" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">2</span>
+              <span class="txt"><strong>예산 스플라스 리솜</strong><small>덕산온천수·노천탕 15개</small></span>
+              <span class="go">특가 →</span>
+            </a>
+            <a class="spot" href="https://link.coupang.com/a/jTDAu13WaO" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">3</span>
+              <span class="txt"><strong>울진 덕구온천</strong><small>42.4℃ 자연 용출수</small></span>
+              <span class="go">특가 →</span>
+            </a>
+            <a class="spot" href="https://link.coupang.com/a/jTDQC7WrmK" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="num">4</span>
+              <span class="txt"><strong>아산 온양·도고</strong><small>전철 당일치기 전통 온천</small></span>
+              <span class="go">특가 →</span>
+            </a>
+          </div>
+          <p class="hint">쿠팡 트래블에서 4곳 모두 특가·예약 가능 여부를 확인해 보세요.</p>
         </div>
       </section>
 
@@ -339,29 +401,7 @@
 
   <script>
     (function () {
-      // 기본값: links.json을 못 불러와도 페이지는 그대로 동작합니다.
-      var DEFAULTS = {
-        hotspring: {
-          url: "https://link.coupang.com/a/jR9Vutf9bg",
-          label: "♨️ 이천 테르메덴 특가·예약 확인하기",
-          hint: "쿠팡 트래블에서 이천 테르메덴 특가·예약 가능 여부를 확인해 보세요.",
-          status: "live"
-        },
-        upcoming: {}
-      };
-
-      function applyHotspring(h) {
-        var a = document.getElementById("hotspring-link");
-        var hint = document.getElementById("hotspring-hint");
-        if (!a || !h) return;
-        if (h.url) a.setAttribute("href", h.url);
-        if (h.label) a.textContent = h.label;
-        if (hint && h.hint) hint.innerHTML = String(h.hint).split("\n").join("<br>");
-        var live = h.status === "live";
-        a.classList.toggle("is-soft", !live);
-        a.setAttribute("rel", live ? "noopener noreferrer sponsored" : "noopener");
-      }
-
+      // 온천 4곳 버튼은 index.html에 직접 넣어 두었고, links.json에서는 '예정 리스트'만 불러옵니다.
       function applyUpcoming(map) {
         if (!map) return;
         Object.keys(map).forEach(function (key) {
@@ -384,12 +424,9 @@
       fetch("links.json", { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw new Error("no links.json"); return r.json(); })
         .then(function (cfg) {
-          applyHotspring(cfg.hotspring || DEFAULTS.hotspring);
           applyUpcoming(cfg.upcoming || {});
         })
-        .catch(function () {
-          applyHotspring(DEFAULTS.hotspring);
-        });
+        .catch(function () {});
     })();
   </script>
 </body>
